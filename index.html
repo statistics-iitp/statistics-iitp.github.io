@@ -63,7 +63,7 @@ a{color:var(--slate);text-underline-offset:3px}
 .btn.main{background:var(--red);border-color:var(--red);color:#fff}
 .btn.main:hover,.btn.main:focus-visible{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .portrait{margin:0;position:relative}
-.portrait img{display:block;width:100%;max-width:420px;aspect-ratio:4/5;object-fit:cover;margin-left:auto;box-shadow:14px 14px 0 var(--panel)}
+.portrait img{display:block;width:100%;height:auto;max-width:400px;margin-left:auto;box-shadow:14px 14px 0 var(--panel)}
 .portrait figcaption{max-width:420px;margin:22px 0 0 auto;font-size:14px;color:var(--mute)}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.portrait{order:-1}.portrait img{max-width:260px;margin:0}.portrait figcaption{margin-left:0}}
 </style>
@@ -82,7 +82,7 @@ a{color:var(--slate);text-underline-offset:3px}
     </div>
   </div>
   <figure class="portrait">
-    <img src="photo.jpg" alt="Portrait of Chandan Kumar Gupta" width="640" height="819">
+    <img src="photo.jpg" alt="Portrait of Chandan Kumar Gupta" width="720" height="800">
     <figcaption>chandan_2221ma02@iitp.ac.in<br>Department of Mathematics, IIT Patna, Bihta, Bihar 801106, India</figcaption>
   </figure>
 </div></section>
@@ -288,8 +288,8 @@ const $=id=>document.getElementById(id);
 const me=s=>s.replace('Gupta, C. K.','<strong>Gupta, C. K.</strong>');
 
 const pubs=[
- {y:2026,a:'Das, R., Gupta, C. K., Rawat, R. S., & Tripathi, Y. M.',t:'Inference for a progressive stress accelerated life test under progressively censored unit inverse Weibull distribution',j:'Journal of Statistical Theory and Practice',v:'20(4), 112',d:'10.1007/s42519-026-00632-w'},
  {y:2026,a:'Gupta, C. K., Das, R., Tripathi, Y. M., & Wu, S. J.',t:'Inference and optimal design for doubly censored data using generalized lifetime distribution family',j:'Hacettepe Journal of Mathematics and Statistics',v:'advance online publication, 1–30',d:'10.15672/hujms.1954827'},
+ {y:2026,a:'Das, R., Gupta, C. K., Rawat, R. S., & Tripathi, Y. M.',t:'Inference for a progressive stress accelerated life test under progressively censored unit inverse Weibull distribution',j:'Journal of Statistical Theory and Practice',v:'20(4), 112',d:'10.1007/s42519-026-00632-w'},
  {y:2026,a:'Gupta, C. K., Tripathi, Y. M., Chandra, P., & Wang, L.',t:'Inference for partially observed dependent competing risks model under left truncation and right censoring',j:'Journal of Statistical Theory and Practice',v:'20(1), 14',d:'10.1007/s42519-025-00531-6'},
  {y:2025,a:'Gupta, C. K., Chandra, P., Tripathi, Y. M., & Wu, S. J.',t:'Bayesian inference and optimal plan for the family of inverted exponentiated distributions under doubly censored data',j:'Hacettepe Journal of Mathematics and Statistics',v:'54(1), 237–262',d:'10.15672/hujms.1373691'}];
 $('pubs').innerHTML=pubs.map(p=>`<li><span class="y">${p.y}</span><div><p class="t">${p.t}</p><p class="au">${me(p.a)}</p><p class="j"><em>${p.j}</em>, ${p.v}</p><p class="doi"><a href="https://doi.org/${p.d}">doi.org/${p.d}</a></p></div></li>`).join('');
