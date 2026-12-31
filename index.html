@@ -4,28 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chandan Kumar Gupta</title>
-<meta name="claude:search" content="Formal academic homepage of a Ph.D. researcher in statistics: profile, news, research summary, published papers, conference talks, teaching, mentoring, education, honours, referees and contact. Classic serif layout with section labels in a left column, like a university faculty page or an online CV.">
-<meta name="description" content="Chandan Kumar Gupta, Prime Minister's Research Fellow and Ph.D. scholar, Department of Mathematics, IIT Patna. Inference and optimal design for lifetime data under censoring, truncation and accelerated life testing.">
-<meta name="author" content="Chandan Kumar Gupta">
+<meta name="claude:search" content="Personal academic website of a PhD researcher in statistics: profile, research interests, published papers, conference talks, teaching record, education, honours, referees and contact links. Clean journal-style layout with a portrait and a step-function timeline of milestones. An academic homepage or online CV.">
+<meta name="description" content="Chandan Kumar Gupta, Prime Minister's Research Fellow and Ph.D. scholar, Department of Mathematics, IIT Patna. Lifetime data, censoring, truncation, accelerated life testing, competing risks, Bayesian and robust inference.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
-/* VOICE formal academic homepage, quiet and exact
-   IDEA a printed curriculum vitae: one serif, ruled sections, labels in the margin
-   PICTURE the portrait beside the author block; no decoration
-   COLOUR white paper, black ink, one deep academic blue (same as the CV)
-   TYPE Source Serif 4 throughout
-   LAYOUT laptop: section label left, content right; phone: one column */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#11161c);--ink:light-dark(#1b1b1b,#e6e9ec);--mute:light-dark(#5a5f66,#a3abb4);--acc:light-dark(#1f4e79,#8fbbe6);--rule:light-dark(#d8dde3,#2c3540);--tint:light-dark(#f4f6f9,#161d25)}
+/* VOICE formal academic homepage, calm and exact
+   IDEA a journal's front matter: author block, then sections set like a paper
+   PICTURE portrait, plus a step-function plot of milestones (a counting process, right-censored at today)
+   COLOUR white / ink, red mark, slate blue lines, pale blue-grey panels
+   TYPE Source Serif 4 display + Inter text
+   LAYOUT laptop: text left, portrait right, milestone plot full width; phone: stack */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e8eef1);--mute:light-dark(#4b5661,#a3b3bc);--red:light-dark(#e3120b,#ff5d52);--slate:light-dark(#2e6f8e,#7cc0de);--panel:light-dark(#e3ecf0,#17242b);--rule:light-dark(#d3dce1,#2a3b44)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:70px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,"Times New Roman",serif;overflow-x:clip}
-a{color:var(--acc);text-decoration:none}
-a:hover,a:focus-visible{text-decoration:underline;text-underline-offset:3px;outline:none}
-h1,h2,h3{font-weight:600;letter-spacing:-.01em;line-height:1.15;margin:0}
-.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px)}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,36px);margin-bottom:22px}
+h3{font-size:20px;margin:28px 0 12px}
+a{color:var(--slate);text-underline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(36px,5vw,64px) max(5vw,16px)}
+.alt{background:var(--panel)}
+.scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -33,264 +36,376 @@ h1,h2,h3{font-weight:600;letter-spacing:-.01em;line-height:1.15;margin:0}
 
 <style>
 .top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
-.top .wrap{display:flex;align-items:center;gap:18px;min-height:58px}
-.mark{flex:none;display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:600}
-.mark b{background:var(--acc);color:var(--bg);font-size:14px;padding:4px 7px;letter-spacing:.02em}
-.nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
-.nav a{flex:none;color:var(--ink);font-size:15.5px;padding:8px 9px}
-.nav a:hover,.nav a:focus-visible{color:var(--acc)}
-@media(max-width:860px){.top .wrap{flex-wrap:wrap;gap:0;padding-top:8px}.nav{margin-left:-9px;width:calc(100% + 9px)}}
+.top .wrap{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px);max-width:none}
+.mark{flex:none;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:600;padding:12px 0}
+.mark b{background:var(--red);color:#fff;font:600 15px "Source Serif 4",serif;padding:5px 8px}
+.nav{display:flex;gap:4px;margin-left:auto;white-space:nowrap}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:16px 10px;border-bottom:2px solid transparent}
+.nav a:hover,.nav a:focus-visible{border-color:var(--red);outline:none}
+@media(max-width:900px){.top .wrap{flex-wrap:wrap;gap:0}.nav{margin-left:0;width:100%}.nav a{padding:10px 10px}}
 </style>
 <header class="top"><div class="wrap">
   <a class="mark" href="#about"><b>CKG</b><span>Chandan Kumar Gupta</span></a>
-  <nav class="nav" aria-label="Sections">
-    <a href="#news">News</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#talks">Talks</a><a href="#teaching">Teaching</a><a href="#education">Education</a><a href="#honours">Honours</a><a href="#referees">Referees</a><a href="#contact">Contact</a>
+  <nav class="nav scroll" aria-label="Sections">
+    <a href="#research">Research</a><a href="#publications">Publications</a><a href="#talks">Talks</a><a href="#teaching">Teaching</a><a href="#education">Education</a><a href="#honours">Honours</a><a href="#activities">Activities</a><a href="#referees">Referees</a><a href="#contact">Contact</a>
   </nav>
 </div></header>
 
 <style>
-.hero{display:grid;grid-template-columns:210px minmax(0,1fr);gap:clamp(24px,4vw,48px);padding-block:clamp(32px,5vw,56px);align-items:start}
-.hero img{display:block;width:100%;height:auto;border:1px solid var(--rule)}
-.hero h1{font-size:clamp(34px,4.6vw,44px);margin-bottom:10px}
-.role{margin:0 0 14px;color:var(--mute);font-size:17.5px;line-height:1.5}
+.hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.hero h1{font-size:clamp(38px,5.4vw,58px);margin-bottom:14px}
+.role{font-size:19px;color:var(--mute);margin:0 0 20px;line-height:1.45}
 .role strong{color:var(--ink);font-weight:600}
-.lead{margin:0 0 18px;max-width:66ch}
-.links{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
-.links a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--rule);color:var(--ink);font-size:15.5px}
-.links a:hover,.links a:focus-visible{border-color:var(--acc);color:var(--acc);text-decoration:none}
-.links .cv a{background:var(--acc);border-color:var(--acc);color:var(--bg)}
-.links .cv a:hover,.links .cv a:focus-visible{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-@media(max-width:640px){.hero{grid-template-columns:1fr}.hero img{width:170px}}
+.lead{font-size:17px;max-width:62ch;margin:0 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--rule);color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;background:var(--bg)}
+.btn:hover,.btn:focus-visible{border-color:var(--slate);color:var(--slate);outline:none}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.btn.main:hover,.btn.main:focus-visible{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.portrait{margin:0;position:relative}
+.portrait img{display:block;width:100%;height:auto;max-width:400px;margin-left:auto;box-shadow:14px 14px 0 var(--panel)}
+.portrait figcaption{max-width:420px;margin:22px 0 0 auto;font-size:14px;color:var(--mute)}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.portrait{order:-1}.portrait img{max-width:260px;margin:0}.portrait figcaption{margin-left:0}}
 </style>
-<section class="wrap hero" id="about">
-  <img src="photo.jpg" alt="Portrait of Chandan Kumar Gupta" width="720" height="800">
+<section class="band" id="about"><div class="wrap hero">
   <div>
     <h1>Chandan Kumar Gupta</h1>
-    <p class="role"><strong>Prime Minister's Research Fellow and Ph.D. Scholar</strong><br>Department of Mathematics, Indian Institute of Technology Patna<br>Supervisor: <a href="https://www.iitp.ac.in/departments/mathematics/faculty/profile?id=114">Dr. Yogesh Mani Tripathi</a></p>
-    <p class="lead">I am a doctoral researcher in statistics. My work concerns likelihood-based, Bayesian and robust inference for lifetime data, and the optimal design of life tests. My thesis develops inference procedures and optimal design for lifetime data observed under censoring, truncation and accelerated life testing, with applications in reliability and survival analysis.</p>
-    <ul class="links">
-      <li class="cv"><a href="cv.pdf">Curriculum Vitae (PDF)</a></li>
-      <li><a href="https://scholar.google.com/citations?user=WJo12t8AAAAJ">Google Scholar</a></li>
-      <li><a href="https://orcid.org/0009-0003-4986-3480">ORCID</a></li>
-      <li><a href="https://www.researchgate.net/profile/Chandan-Gupta-25">ResearchGate</a></li>
-      <li><a href="https://www.linkedin.com/in/chandangupta-iitp/">LinkedIn</a></li>
-      <li><a href="https://github.com/statistics-iitp">GitHub</a></li>
-    </ul>
+    <p class="role"><strong>Prime Minister's Research Fellow and Ph.D. scholar</strong><br>Department of Mathematics, Indian Institute of Technology Patna<br>Supervisor: <a href="https://www.iitp.ac.in/departments/mathematics/faculty/profile?id=114">Dr. Yogesh Mani Tripathi</a></p>
+    <p class="lead">I work on statistical inference and optimal design for lifetime data under censoring, truncation and accelerated life testing. My research uses parametric models within classical, Bayesian and robust frameworks, with applications to reliability and survival analysis, one-shot device testing and competing risks. I have also studied optimal design strategies for doubly censored lifetime data.</p>
+    <div class="btns">
+      <a class="btn main" href="cv.pdf">Curriculum vitae</a>
+      <a class="btn" href="https://scholar.google.com/citations?user=WJo12t8AAAAJ">Google Scholar</a>
+      <a class="btn" href="https://www.researchgate.net/profile/Chandan-Gupta-25">ResearchGate</a>
+      <a class="btn" href="https://orcid.org/0009-0003-4986-3480">ORCID</a>
+      <a class="btn" href="https://www.linkedin.com/in/chandangupta-iitp/">LinkedIn</a>
+      <a class="btn" href="https://github.com/statistics-iitp">GitHub</a>
+    </div>
   </div>
-</section>
+  <figure class="portrait">
+    <img src="photo.jpg" alt="Portrait of Chandan Kumar Gupta" width="720" height="800">
+    <figcaption>chandan_2221ma02@iitp.ac.in<br>Department of Mathematics, IIT Patna, Bihta, Bihar 801106, India</figcaption>
+  </figure>
+</div></section>
 
 <style>
-.sec{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 40px;padding-block:30px;border-top:1px solid var(--rule)}
-.sec>h2{font-size:22px;color:var(--acc);padding-top:2px}
-.sec h3{font-size:18px;margin:22px 0 8px}
-.sec h3:first-child{margin-top:0}
-.sec p{margin:0 0 10px}
-.note{color:var(--mute);font-size:15.5px}
-.rows{list-style:none;padding:0;margin:0}
-.rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;padding:9px 0;border-bottom:1px solid var(--rule)}
-.rows li:first-child{border-top:1px solid var(--rule)}
-.sec>div>.rows:first-child li:first-child{border-top:0;padding-top:2px}
-.rows .d{color:var(--mute);font-size:15.5px;white-space:nowrap;text-align:right}
-.rows .s{grid-column:1/-1;color:var(--mute);font-size:15.5px;line-height:1.45}
-.refs{list-style:none;padding:0;margin:0;counter-reset:r}
-.refs li{position:relative;padding:0 0 14px 3.1em}
-.refs li::before{content:"[" attr(data-k) counter(r) "]";counter-increment:r;position:absolute;left:0;top:0;color:var(--acc);font-variant-numeric:tabular-nums}
-.refs b{font-weight:600}
-.refs .doi{white-space:nowrap}
-@media(max-width:760px){.sec{grid-template-columns:1fr;padding-block:24px}}
-@media(max-width:480px){.rows li{grid-template-columns:1fr}.rows .d{text-align:left}}
+.fig{position:relative;height:440px;margin-top:6px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig svg text{font:14px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.fig svg text.yr{font-weight:600;fill:var(--red)}
+.fig svg text.ax{fill:var(--mute);font-size:13px}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+.mlist{display:none;list-style:none;padding:0;margin:0;border-left:2px solid var(--slate)}
+.mlist li{padding:6px 0 6px 16px;position:relative}
+.mlist li::before{content:"";position:absolute;left:-6px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--slate)}
+.mlist b{color:var(--red);margin-right:8px}
+@media(max-width:620px){.fig{display:none}.mlist{display:block}}
 </style>
+<section class="band alt" aria-labelledby="mtitle"><div class="wrap">
+  <h2 id="mtitle">Milestones</h2>
+  <div class="fig"><svg id="steps" role="img" aria-label="Step plot of academic milestones from 2008 to 2026"></svg></div>
+  <ul class="mlist" id="mlist"></ul>
+  <p class="note">Drawn as a counting process: each step is one milestone, and the + marks today, where the record is right-censored.</p>
+</div></section>
 
-<main class="wrap">
+<style>
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 28px;list-style:none;padding:0;margin:0}
+.cols li{border-top:2px solid var(--ink);padding:12px 0 4px;font-size:17px}
+</style>
+<section class="band" id="research"><div class="wrap">
+  <h2>Research interests</h2>
+  <ul class="cols">
+    <li>Statistical models for lifetime data</li>
+    <li>Censoring and truncation</li>
+    <li>Competing risks: independent, dependent and partially observed</li>
+    <li>Copula-based dependence modeling</li>
+    <li>One-shot device testing</li>
+    <li>Accelerated life testing</li>
+    <li>Classical, Bayesian and robust inference</li>
+    <li>Bayesian optimal censoring design</li>
+  </ul>
+</div></section>
 
-<section class="sec" id="news">
-  <h2>News</h2>
-  <div>
-    <ul class="rows">
-      <li><span>Presented a talk at the Annual Conference of the International Indian Statistical Association (IISA 2026), Banaras Hindu University, Varanasi.</span><span class="d">Dec 2026</span></li>
-      <li><span>Presented a talk at ICORSI 2026 and the 59th Annual Convention of the Operational Research Society of India, IIT Delhi.</span><span class="d">Dec 2026</span></li>
-      <li><span>Attended the ANRF-sponsored seminar on AI and ML applications at Rajiv Gandhi Institute of Petroleum Technology, Sivasagar.</span><span class="d">Dec 2026</span></li>
-      <li><span>Paper on optimal design for doubly censored data published online in the <em>Hacettepe Journal of Mathematics and Statistics</em>.</span><span class="d">2026</span></li>
-    </ul>
-  </div>
-</section>
+<style>
+.pubs{list-style:none;padding:0;margin:0;counter-reset:p}
+.pubs li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:4px 18px;padding:20px 0;border-top:1px solid var(--rule)}
+.pubs li:last-child{border-bottom:1px solid var(--rule)}
+.pubs .y{font:600 22px "Source Serif 4",serif;color:var(--red)}
+.pubs .t{font:600 19px/1.35 "Source Serif 4",serif;margin:0 0 6px}
+.pubs p{margin:0}
+.pubs .au,.pubs .j{color:var(--mute);font-size:15px}
+.pubs .au strong{color:var(--ink)}
+.pubs .j em{color:var(--ink)}
+.doi{font-size:15px;overflow-wrap:anywhere}
+@media(max-width:600px){.pubs li{grid-template-columns:1fr}}
+</style>
+<section class="band alt" id="publications"><div class="wrap">
+  <h2>Published papers</h2>
+  <ol class="pubs" id="pubs"></ol>
+  <p class="note">The full and current list, with citations, is on <a href="https://scholar.google.com/citations?user=WJo12t8AAAAJ">Google Scholar</a>.</p>
+</div></section>
 
-<section class="sec" id="research">
-  <h2>Research</h2>
-  <div>
-    <p>My research develops statistical methodology for lifetime data that are incompletely observed. The main lines of work are:</p>
-    <ol style="margin:0 0 14px;padding-left:1.4em">
-      <li>competing risks models with independent, copula-dependent and partially observed causes of failure under left truncation and right censoring;</li>
-      <li>Bayesian estimation, prediction and optimal censoring plans for doubly censored data;</li>
-      <li>robust, density power divergence based inference for one-shot device data from accelerated life tests;</li>
-      <li>progressive-stress accelerated life tests under progressive censoring.</li>
-    </ol>
-    <p>The methods are implemented in R, using EM algorithms, Markov chain Monte Carlo and extensive simulation studies.</p>
-    <h3>Research interests</h3>
-    <p>Reliability and survival analysis; censoring and truncation; competing risks and copula models; accelerated life testing and one-shot devices; Bayesian and robust inference; optimal design of life tests.</p>
-  </div>
-</section>
+<style>
+.talks{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.talks li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 24px;padding:18px 0;border-top:1px solid var(--rule)}
+.talks .d{font-weight:600;white-space:nowrap}
+.talks .d span{display:block;font-weight:400;color:var(--mute);font-size:14px;white-space:normal}
+.talks .t{font:600 18px/1.35 "Source Serif 4",serif;margin:0 0 4px;color:var(--ink)}
+.talks p{margin:0;color:var(--mute);font-size:15px}
+.talks p b{color:var(--ink);font-weight:500}
+@media(max-width:600px){.talks li{grid-template-columns:1fr}}
+</style>
+<section class="band" id="talks"><div class="wrap">
+  <h2>Conference and poster presentations</h2>
+  <ol class="talks" id="talklist"></ol>
+</div></section>
 
-<section class="sec" id="publications">
-  <h2>Publications</h2>
-  <div>
-    <h3>Journal articles</h3>
-    <ol class="refs">
-      <li data-k="J"><b>Gupta, C. K.</b>, Das, R., Tripathi, Y. M., &amp; Wu, S. J. (2026). Inference and optimal design for doubly censored data using generalized lifetime distribution family. <em>Hacettepe Journal of Mathematics and Statistics</em>, advance online publication, 1–30. <a class="doi" href="https://doi.org/10.15672/hujms.1954827">doi:10.15672/hujms.1954827</a></li>
-      <li data-k="J">Das, R., <b>Gupta, C. K.</b>, Rawat, R. S., &amp; Tripathi, Y. M. (2026). Inference for a progressive stress accelerated life test under progressively censored unit inverse Weibull distribution. <em>Journal of Statistical Theory and Practice</em>, 20(4), 112. <a class="doi" href="https://doi.org/10.1007/s42519-026-00632-w">doi:10.1007/s42519-026-00632-w</a></li>
-      <li data-k="J"><b>Gupta, C. K.</b>, Tripathi, Y. M., Chandra, P., &amp; Wang, L. (2026). Inference for partially observed dependent competing risks model under left truncation and right censoring. <em>Journal of Statistical Theory and Practice</em>, 20(1), 14. <a class="doi" href="https://doi.org/10.1007/s42519-025-00531-6">doi:10.1007/s42519-025-00531-6</a></li>
-      <li data-k="J"><b>Gupta, C. K.</b>, Chandra, P., Tripathi, Y. M., &amp; Wu, S. J. (2025). Bayesian inference and optimal plan for the family of inverted exponentiated distributions under doubly censored data. <em>Hacettepe Journal of Mathematics and Statistics</em>, 54(1), 237–262. <a class="doi" href="https://doi.org/10.15672/hujms.1373691">doi:10.15672/hujms.1373691</a></li>
-    </ol>
-    <p class="note">A current list with citations is on <a href="https://scholar.google.com/citations?user=WJo12t8AAAAJ">Google Scholar</a>.</p>
-  </div>
-</section>
-
-<section class="sec" id="talks">
-  <h2>Conference presentations</h2>
-  <div>
-    <ol class="refs">
-      <li data-k="C"><b>Gupta, C. K.</b>, &amp; Tripathi, Y. M. Analysis of partially observed dependent competing risks model using Marshall–Olkin bivariate distribution. <em>Annual Conference of the International Indian Statistical Association (IISA 2026)</em>, Banaras Hindu University, Varanasi, India, December 26–30, 2026.</li>
-      <li data-k="C"><b>Gupta, C. K.</b>, &amp; Tripathi, Y. M. Statistical inference for the reliability of one-shot devices under accelerated life testing. <em>International Conference on Operations Research: Theory, Applications and Emerging Technologies (ICORSI 2026) and 59th Annual Convention of the Operational Research Society of India</em>, IIT Delhi, India, December 21–23, 2026.</li>
-      <li data-k="C"><b>Gupta, C. K.</b>, Tripathi, Y. M., Chandra, P., &amp; Wang, L. Inference for partially observed dependent competing risks model under left truncation and right censoring. <em>PMRF Annual Symposium</em>, IIT Guwahati, India, March 6–7, 2026.</li>
-      <li data-k="C"><b>Gupta, C. K.</b>, &amp; Tripathi, Y. M. Analysis of partially observed competing risks model under left truncation and right censoring. <em>1st International Conference on Statistics, Optimization and Machine Learning (ICOSOM 2026)</em>, MANIT Bhopal, India, February 27–28, 2026.</li>
-      <li data-k="C"><b>Gupta, C. K.</b>, &amp; Tripathi, Y. M. Statistical analysis of partially observed left truncated and right censored competing risks data with applications. <em>16th International Conference on Order in Statistical Data: Order Statistics and Beyond (OSD 2025)</em>, RWTH Aachen University, Aachen, Germany, June 10–13, 2025.</li>
-      <li data-k="C"><b>Gupta, C. K.</b>, &amp; Tripathi, Y. M. Bayesian methods for estimation and optimal design in generalized lifetime distributions with double censoring. <em>International Conference on Statistical Learning (ICSL 2025)</em>, IIT Ropar, India, March 6–8, 2025.</li>
-      <li data-k="C"><b>Gupta, C. K.</b>, &amp; Tripathi, Y. M. Statistical analysis of lifetime data using partially observed left truncated and right censored competing risks model with application. <em>Second National Conference on Time Series, Analytics and Recent Advances in Statistical Modeling (NCTAS 2025)</em>, Central University of Rajasthan, Ajmer, India, February 10–11, 2025.</li>
-      <li data-k="C"><b>Gupta, C. K.</b>, &amp; Tripathi, Y. M. Inference and optimal plan for generalized inverted exponentiated distributions under double censored data. <em>Research Scholars' Day (RSD 2024)</em>, IIT Patna, India, February 28, 2024.</li>
-      <li data-k="C"><b>Gupta, C. K.</b>, Chandra, P., Tripathi, Y. M., &amp; Wu, S. J. Estimation, prediction and optimal plan for generalized inverted exponentiated distributions under double censored data. <em>International Conference on Recent Advances of Probability and Statistics in Interdisciplinary Research (RAPSIR 2024)</em>, with the 43rd Annual Convention of the Indian Society for Probability and Statistics, University of Allahabad, Prayagraj, India, February 6–8, 2024.</li>
-    </ol>
-  </div>
-</section>
-
-<section class="sec" id="teaching">
+<style>
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;font-size:14px;color:var(--mute);border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--rule);padding:10px 10px 10px 0;vertical-align:top}
+td.p{white-space:nowrap}
+.alt td{border-color:color-mix(in srgb,var(--rule) 70%,var(--mute))}
+.sub{color:var(--mute);font-size:14px;display:block}
+@media(max-width:900px){.tgrid{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:2px 0;display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+</style>
+<section class="band alt" id="teaching"><div class="wrap">
   <h2>Teaching</h2>
-  <div>
-    <h3>NPTEL teaching assistant (PMRF teaching assistantship)</h3>
-    <ul class="rows">
-      <li><span>Introduction to Probability Theory and Stochastic Processes (NOC26-MA107)</span><span class="d">Jul – Oct 2026</span><span class="s">Prof. S. Dharmaraja, IIT Delhi. <a href="https://drive.google.com/drive/folders/1C_esr1x_k8Sfmz8saLlaAUGYakYemkNE?usp=drive_link">Session notes</a></span></li>
-      <li><span>Probability and Statistics (NOC26-MA41)</span><span class="d">Jan – May 2026</span><span class="s">Prof. Somesh Kumar, IIT Kharagpur. <a href="https://drive.google.com/drive/folders/17fCeRClm-D3sO6yM2rz_NXtS6tqmXUaU?usp=sharing">Session notes</a></span></li>
-      <li><span>Introduction to Probability Theory and Statistics (NOC25-MA33)</span><span class="d">Jan – May 2025</span><span class="s">Prof. S. Dharmaraja, IIT Delhi. <a href="https://drive.google.com/drive/folders/1X59hrAzjT8PFf5r7U_dh8Sjouz-o3F4J?usp=sharing">Session notes</a></span></li>
-      <li><span>Probability and Statistics (NOC24-MA39)</span><span class="d">Jan – May 2024</span><span class="s">Prof. Somesh Kumar, IIT Kharagpur. <a href="https://drive.google.com/drive/folders/1R7vn_CmXaT6zMHT_U48Z5dLaIngoTl8J?usp=drive_link">Session notes</a></span></li>
-    </ul>
-    <p class="note" style="margin-top:8px">Live recap classes, worked numerical solutions and quiz doubt sessions. Recorded sessions are on the <a href="https://www.youtube.com/@nptel.statistics">NPTEL Statistics YouTube channel</a>.</p>
-
-    <h3>Teaching assistant, IIT Patna</h3>
-    <ul class="rows">
-      <li><span>Probability and Statistics Lab (M.Tech.)</span><span class="d">Jul – Dec 2026</span><span class="s">Instructor: Dr. Yogesh Mani Tripathi. Also Jul – Nov 2025 and Jul – Dec 2024.</span></li>
-      <li><span>Research Methodology (M.Tech., Ph.D.)</span><span class="d">Mar – May 2025</span><span class="s">Instructors: Dr. Sushmitha P., Dr. Balendu Bhooshan Upadhyay</span></li>
-      <li><span>Computational Lab: Numerical Analysis and Statistics (B.Tech.)</span><span class="d">Jan – May 2025</span><span class="s">Instructors: Dr. Yogesh Mani Tripathi, Dr. Prashant Kumar Srivastava, Dr. Amit Kumar Verma</span></li>
-      <li><span>Probability Theory and Random Process (B.Tech.)</span><span class="d">Jan – May 2024</span><span class="s">Instructors: Dr. Yogesh Mani Tripathi, Dr. Kuldip Singh Patel</span></li>
-      <li><span>Real Analysis and Multivariable Calculus, Mathematics-I (B.Tech.)</span><span class="d">Jul – Dec 2023</span><span class="s">Instructors: Dr. K. Saloni, Dr. Kuldip Singh Patel</span></li>
-      <li><span>Probability, Statistics and Stochastic Processes (B.Tech.)</span><span class="d">Jan – May 2023</span><span class="s">Instructors: Dr. Yogesh Mani Tripathi, Dr. Subhabrata Paul</span></li>
-      <li><span>Simulation Lab in R Programming (M.Tech.)</span><span class="d">Jul – Dec 2022</span><span class="s">Instructor: Dr. Yogesh Mani Tripathi</span></li>
-    </ul>
-    <p class="note" style="margin-top:8px">Weekly laboratory sessions in R, doubt sessions and evaluation of assignments.</p>
-
-    <h3>Classroom teaching at affiliated institutes (PMRF teaching assistantship)</h3>
-    <ul class="rows">
-      <li><span>Engineering Mathematics: probability and statistics (B.Tech.), Mother's Institute of Technology, Bihta</span><span class="d">Aug – Oct 2025</span></li>
-      <li><span>Mathematics-II: Probability and Statistics (B.Tech. CSE), Netaji Subhas Institute of Technology, Bihta</span><span class="d">Jul – Oct 2024</span></li>
-      <li><span>Probability and Statistics (B.Tech.), Netaji Subhas Institute of Technology, Bihta</span><span class="d">Jul – Oct 2023</span></li>
-      <li><span>Probability Theory and Stochastic Process (B.Tech.), Netaji Subhas Institute of Technology, Bihta</span><span class="d">Apr – Jun 2023</span></li>
-    </ul>
-    <p class="note" style="margin-top:8px">Theory lectures, worked numerical solutions and doubt sessions. <a href="https://drive.google.com/drive/folders/1mMsxWOwaXqs0abtwXCKCtvp1ELGw9fdn?usp=drive_link">Course notes</a></p>
-
-    <h3>Student mentoring</h3>
-    <p>I assist Dr. Yogesh Mani Tripathi in guiding student projects. The students are officially supervised by him.</p>
-    <ul class="rows">
-      <li><span>One B.Tech. student and one M.Sc. student</span><span class="d">Ongoing</span></li>
-      <li><span>Three B.Tech. students and two M.Sc. students</span><span class="d">Jul 2025 – Jun 2026</span></li>
-      <li><span>Two B.Tech. students and one M.Sc. student</span><span class="d">Jul 2024 – Jun 2025</span></li>
-    </ul>
-
-    <h3>Academic service</h3>
-    <ul class="rows">
-      <li><span>Organising committee member, instructor and tutor, Instructional School for Mathematical Foundation, Phase II</span><span class="d">Nov 5–19, 2022</span></li>
-      <li><span>Organising committee member, instructor and tutor, Instructional School for Mathematical Foundation, Phase I</span><span class="d">Oct 8–23, 2022</span></li>
-    </ul>
-    <p class="note" style="margin-top:8px">Organised by IIT Patna with the Bihar Mathematical Society and the Bihar Education Project Council, Government of Bihar.</p>
+  <h3>Teaching assistant, IIT Patna</h3>
+  <div class="tbl"><table class="stack"><thead><tr><th>Course</th><th>Period</th><th>Level</th><th>Instructor(s)</th><th>Role</th></tr></thead><tbody id="iitp"></tbody></table></div>
+  <h3>NPTEL teaching assistant (PMRF)</h3>
+  <div class="tbl"><table class="stack"><thead><tr><th>Course</th><th>Period</th><th>Instructor</th><th>Role</th><th>Notes</th></tr></thead><tbody id="nptel"></tbody></table></div>
+  <p class="note">Recorded sessions: <a href="https://www.youtube.com/@nptel.statistics">NPTEL Statistics on YouTube</a></p>
+  <div class="tgrid">
+    <div>
+      <h3>Teaching assistant, NSIT Bihta (PMRF)</h3>
+      <div class="tbl"><table class="stack"><thead><tr><th>Course</th><th>Period</th><th>Level</th></tr></thead><tbody id="nsit"></tbody></table></div>
+      <h3>Teaching assistant, MIT Bihta (PMRF)</h3>
+      <div class="tbl"><table class="stack"><thead><tr><th>Course</th><th>Period</th><th>Level</th></tr></thead><tbody id="mit"></tbody></table></div>
+      <p class="note">Theory classes, numerical solutions and doubt sessions. <a href="https://drive.google.com/drive/folders/1mMsxWOwaXqs0abtwXCKCtvp1ELGw9fdn?usp=drive_link">Course notes</a></p>
+    </div>
+    <div>
+      <h3>Freelance</h3>
+      <div class="tbl"><table class="stack"><thead><tr><th>Organisation</th><th>Period</th><th>Role</th></tr></thead><tbody id="free"></tbody></table></div>
+      <h3>Instructional schools</h3>
+      <div class="tbl"><table class="stack"><thead><tr><th>Event</th><th>Dates</th><th>Role</th></tr></thead><tbody id="schools"></tbody></table></div>
+      <p class="note">Organised by IIT Patna with the Bihar Mathematical Society and Bihar Education Project Council, Government of Bihar.</p>
+    </div>
   </div>
-</section>
-
-<section class="sec" id="education">
-  <h2>Education</h2>
-  <div>
-    <ul class="rows">
-      <li><span><b>Ph.D., Mathematics</b>, Indian Institute of Technology Patna</span><span class="d">Jan 2022 – present</span><span class="s">Thesis:<br><em>Inference and Optimal Design for Lifetime Data under Censoring, Truncation and Accelerated Life Testing</em><br>Supervisor: Dr. Yogesh Mani Tripathi. Coursework CGPA 8.57/10.</span></li>
-      <li><span><b>M.Sc., Statistics</b>, Banaras Hindu University, Varanasi</span><span class="d">Jul 2016 – Jun 2018</span><span class="s">CGPA 7.48/10. Project: <a href="https://drive.google.com/file/d/1q2CnGsmsKReeGDLUh5aENK30BlFC2xhQ/view">Study on buying behaviour of students towards laptops</a>, supervised by Prof. B. B. Khare.</span></li>
-      <li><span><b>B.Sc., Statistics and Mathematics</b>, Mahatma Gandhi Kashi Vidyapith, Varanasi</span><span class="d">Jul 2013 – Jun 2016</span><span class="s">65.28%</span></li>
-      <li><span><b>Class XII</b>, Central Hindu Boys School, Varanasi (CBSE)</span><span class="d">2012</span><span class="s">69.4%</span></li>
-      <li><span><b>Class X</b>, Central Hindu Boys School, Varanasi (CBSE)</span><span class="d">2010</span><span class="s">CGPA 8.8/10</span></li>
-    </ul>
-  </div>
-</section>
-
-<section class="sec" id="honours">
-  <h2>Honours and fellowships</h2>
-  <div>
-    <ul class="rows">
-      <li><span>Prime Minister's Research Fellowship (PMRF), Ministry of Education, Government of India</span><span class="d">Jan 2023 – present</span></li>
-      <li><span>Junior Research Fellowship, IIT Patna</span><span class="d">Jan – Dec 2022</span></li>
-      <li><span>Qualified GATE in Statistics, All India Rank 152</span><span class="d">Feb 2019</span></li>
-      <li><span>National Means-cum-Merit Scholarship (NMMSS), Ministry of Education, Government of India</span><span class="d">2008 – 2012</span></li>
-      <li><span>Qualified Level I of the National Talent Search Examination (NTSE), NCERT</span><span class="d">Apr 2008</span></li>
-    </ul>
-    <h3>Professional memberships</h3>
-    <ul class="rows">
-      <li><span>Institute of Mathematical Statistics (IMS)</span><span class="d">Since Dec 2026</span></li>
-      <li><span>International Indian Statistical Association (IISA)</span><span class="d">Life member</span></li>
-      <li><span>Indian Society for Probability and Statistics (ISPS)</span><span class="d">Life member</span></li>
-    </ul>
-    <h3>Training programmes</h3>
-    <ul class="rows">
-      <li><span>ANRF-sponsored seminar on Emerging Technologies for Industry and Research: AI and ML Applications, Rajiv Gandhi Institute of Petroleum Technology, Sivasagar</span><span class="d">Dec 11–13, 2026</span></li>
-      <li><span>STTP on Data Science and Statistical Analysis through R and Python, SVNIT Surat (online)</span><span class="d">May 2023</span></li>
-      <li><span>Short-term course on Academic Writing using LaTeX, SVNIT Surat</span><span class="d">Jul 2022</span></li>
-      <li><span>Summer School on Data Mining and Big Data Analytics, Department of CSE, IIT Kanpur</span><span class="d">May – Jun 2017</span></li>
-      <li><span>6th Science Conclave (MHRD–DST), sessions with Nobel Laureates, IIIT Allahabad</span><span class="d">Dec 2013</span></li>
-    </ul>
-    <h3>Computational skills</h3>
-    <p>R (maximum likelihood and Bayesian computation, EM algorithms, MCMC, numerical optimisation, Monte Carlo simulation); LaTeX and Beamer; working knowledge of Python and SPSS.</p>
-    <h3>Other activities</h3>
-    <ul class="rows">
-      <li><span>Silver medal, chess, Post Graduate Sports Fest, IIT Patna</span><span class="d">May 2025</span></li>
-      <li><span>Silver medal, chess, Mathematics Premier League, IIT Patna</span><span class="d">Feb 2025</span></li>
-      <li><span>Bronze medal, chess, Research Scholars' Day, IIT Patna</span><span class="d">Mar 2024</span></li>
-    </ul>
-  </div>
-</section>
+  <h3>Student mentoring</h3>
+  <p style="margin:0 0 6px;max-width:75ch">I assist Dr. Yogesh Mani Tripathi in guiding student projects. The students are officially supervised by him.</p>
+  <ul class="plain">
+    <li><span>One B.Tech. student and one M.Sc. student</span><span class="d">Ongoing</span></li>
+    <li><span>Three B.Tech. students and two M.Sc. students</span><span class="d">Jul 2025 – Jun 2026</span></li>
+    <li><span>Two B.Tech. students and one M.Sc. student</span><span class="d">Jul 2024 – Jun 2025</span></li>
+  </ul>
+</div></section>
 
 <style>
-.ref2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px 36px;font-style:normal}
-.ref2 p{margin:0;line-height:1.5}
-.ref2 .n{font-weight:600}
-.ref2 .r{color:var(--mute);font-size:15.5px}
+.edu{list-style:none;padding:0;margin:0}
+.edu li{display:grid;grid-template-columns:11em minmax(0,1fr) auto;gap:4px 24px;padding:20px 0;border-top:1px solid var(--rule);align-items:baseline}
+.edu .d{font-weight:600;white-space:nowrap}
+.edu .t{font:600 20px/1.3 "Source Serif 4",serif;margin:0;color:var(--ink)}
+.edu p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.edu .g{white-space:nowrap;font-weight:500}
+@media(max-width:700px){.edu li{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+.plain{list-style:none;padding:0;margin:0}
+.plain li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-top:1px solid var(--rule)}
+.plain .d{color:var(--mute);font-size:14px;white-space:nowrap;text-align:right}
+@media(max-width:480px){.plain li{grid-template-columns:1fr}.plain .d{text-align:left}}
 </style>
-<section class="sec" id="referees">
+<section class="band" id="education"><div class="wrap">
+  <h2>Education</h2>
+  <ul class="edu" id="edulist"></ul>
+  <h3>M.Sc. project</h3>
+  <p style="margin:0;max-width:75ch"><a href="https://drive.google.com/file/d/1q2CnGsmsKReeGDLUh5aENK30BlFC2xhQ/view">Study on buying behaviour of students towards laptops</a>, supervised by Prof. B. B. Khare, Department of Statistics, Institute of Science, BHU. Survey of 150 postgraduate students at BHU, analysed with descriptive statistics, graphical methods and chi-square tests of association between socio-economic factors and purchase decisions.</p>
+</div></section>
+
+<section class="band alt" id="honours"><div class="wrap two">
+  <div>
+    <h2>Honours and fellowships</h2>
+    <ul class="plain" id="hon"></ul>
+  </div>
+  <div>
+    <h2>Professional memberships</h2>
+    <ul class="plain" id="mem"></ul>
+    <h3>Skills</h3>
+    <ul class="plain">
+      <li><span><b>Proficient:</b> R programming, LaTeX, MS Office</span></li>
+      <li><span><b>Working knowledge:</b> Python, SPSS</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" id="activities"><div class="wrap two">
+  <div>
+    <h2>Courses and training</h2>
+    <ul class="plain" id="cert"></ul>
+  </div>
+  <div>
+    <h2>Extracurricular</h2>
+    <ul class="plain" id="extra"></ul>
+  </div>
+</div></section>
+
+<style>
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 48px;font-style:normal}
+.refs div{border-top:2px solid var(--ink);padding:14px 0}
+.refs p{margin:0}
+.refs .n{font:600 20px/1.3 "Source Serif 4",serif;margin-bottom:4px}
+.refs .r{color:var(--mute);font-size:15px}
+.refs a{overflow-wrap:anywhere}
+</style>
+<section class="band alt" id="referees"><div class="wrap">
   <h2>Referees</h2>
-  <address class="ref2">
-    <div><p class="n"><a href="https://www.iitp.ac.in/departments/mathematics/faculty/profile?id=114">Dr. Yogesh Mani Tripathi</a></p><p class="r">Associate Professor, Department of Mathematics<br>Indian Institute of Technology Patna, Bihta, Bihar 801106, India</p><p><a href="mailto:yogesh@iitp.ac.in">yogesh@iitp.ac.in</a></p></div>
+  <address class="refs">
+    <div><p class="n">Dr. Yogesh Mani Tripathi</p><p class="r">Associate Professor, Department of Mathematics<br>Indian Institute of Technology Patna, Bihta, Patna, Bihar 801106, India</p><p><a href="mailto:yogesh@iitp.ac.in">yogesh@iitp.ac.in</a></p></div>
     <div><p class="n">Dr. Amulya Kumar Mahto</p><p class="r">Assistant Professor, Mehta Family School of Data Science and Artificial Intelligence<br>Indian Institute of Technology Guwahati, Assam 781039, India</p><p><a href="mailto:akmahto@iitg.ac.in">akmahto@iitg.ac.in</a></p></div>
   </address>
-</section>
-
-<section class="sec" id="contact">
-  <h2>Contact</h2>
-  <address class="ref2">
-    <div><p class="n">Postal address</p><p class="r">Department of Mathematics<br>Indian Institute of Technology Patna<br>Bihta, Patna, Bihar 801106, India</p></div>
-    <div><p class="n">Email</p><p><a href="mailto:chandan_2221ma02@iitp.ac.in">chandan_2221ma02@iitp.ac.in</a><br><a href="mailto:ckg7aug@gmail.com">ckg7aug@gmail.com</a></p></div>
-  </address>
-</section>
-
-</main>
+</div></section>
 
 <style>
-.foot{border-top:1px solid var(--rule);background:var(--tint);color:var(--mute);font-size:15px}
-.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:20px}
+.foot{background:var(--ink);color:var(--bg)}
+.foot a{color:inherit}
+.foot h2{color:inherit}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px 40px}
+.cgrid p{margin:0}
+.cgrid .k{font-size:14px;opacity:.75;margin-bottom:4px}
+.cgrid a{overflow-wrap:anywhere}
+.small{margin-top:40px;padding-top:16px;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent);font-size:14px;opacity:.75}
 </style>
-<footer class="foot"><div class="wrap">
-  <span>© 2026 Chandan Kumar Gupta</span>
-  <span>Last updated December 2026</span>
+<footer class="band foot" id="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <div class="cgrid">
+    <div><p class="k">Official email</p><p><a href="mailto:chandan_2221ma02@iitp.ac.in">chandan_2221ma02@iitp.ac.in</a></p></div>
+    <div><p class="k">Personal email</p><p><a href="mailto:ckg7aug@gmail.com">ckg7aug@gmail.com</a></p></div>
+    <div><p class="k">Address</p><p>Department of Mathematics, IIT Patna<br>Bihta, Patna, Bihar 801106, India</p></div>
+    <div><p class="k">Profiles</p><p><a href="https://scholar.google.com/citations?user=WJo12t8AAAAJ">Google Scholar</a> · <a href="https://www.researchgate.net/profile/Chandan-Gupta-25">ResearchGate</a> · <a href="https://orcid.org/0009-0003-4986-3480">ORCID</a> · <a href="https://www.linkedin.com/in/chandangupta-iitp/">LinkedIn</a> · <a href="https://github.com/statistics-iitp">GitHub</a> · <a href="https://www.youtube.com/@nptel.statistics">YouTube</a> · <a href="https://www.instagram.com/a_u_g_u_s_t_7">Instagram</a></p></div>
+  </div>
+  <p class="small">© 2026 Chandan Kumar Gupta. Last updated December 2026.</p>
 </div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const me=s=>s.replace('Gupta, C. K.','<strong>Gupta, C. K.</strong>');
+
+const pubs=[
+ {y:2026,a:'Gupta, C. K., Das, R., Tripathi, Y. M., & Wu, S. J.',t:'Inference and optimal design for doubly censored data using generalized lifetime distribution family',j:'Hacettepe Journal of Mathematics and Statistics',v:'advance online publication, 1–30',d:'10.15672/hujms.1954827'},
+ {y:2026,a:'Das, R., Gupta, C. K., Rawat, R. S., & Tripathi, Y. M.',t:'Inference for a progressive stress accelerated life test under progressively censored unit inverse Weibull distribution',j:'Journal of Statistical Theory and Practice',v:'20(4), 112',d:'10.1007/s42519-026-00632-w'},
+ {y:2026,a:'Gupta, C. K., Tripathi, Y. M., Chandra, P., & Wang, L.',t:'Inference for partially observed dependent competing risks model under left truncation and right censoring',j:'Journal of Statistical Theory and Practice',v:'20(1), 14',d:'10.1007/s42519-025-00531-6'},
+ {y:2025,a:'Gupta, C. K., Chandra, P., Tripathi, Y. M., & Wu, S. J.',t:'Bayesian inference and optimal plan for the family of inverted exponentiated distributions under doubly censored data',j:'Hacettepe Journal of Mathematics and Statistics',v:'54(1), 237–262',d:'10.15672/hujms.1373691'}];
+$('pubs').innerHTML=pubs.map(p=>`<li><span class="y">${p.y}</span><div><p class="t">${p.t}</p><p class="au">${me(p.a)}</p><p class="j"><em>${p.j}</em>, ${p.v}</p><p class="doi"><a href="https://doi.org/${p.d}">doi.org/${p.d}</a></p></div></li>`).join('');
+
+const talks=[
+ {d:'Dec 26–30, 2026',pl:'Banaras Hindu University, Varanasi',t:'Analysis of partially observed dependent competing risks model using Marshall–Olkin bivariate distribution',e:'Annual Conference of the International Indian Statistical Association (IISA 2026)',a:'with Y. M. Tripathi'},
+ {d:'Dec 21–23, 2026',pl:'IIT Delhi',t:'Statistical inference for the reliability of one-shot devices under accelerated life testing',e:'International Conference on Operations Research: Theory, Applications and Emerging Technologies (ICORSI 2026) and 59th Annual Convention of the Operational Research Society of India',a:'with Y. M. Tripathi'},
+ {d:'Mar 6–7, 2026',pl:'IIT Guwahati',t:'Inference for partially observed dependent competing risks model under left truncation and right censoring',e:'PMRF Annual Symposium',a:'with Y. M. Tripathi, P. Chandra and L. Wang'},
+ {d:'Feb 27–28, 2026',pl:'MANIT Bhopal',t:'Analysis of partially observed competing risks model under left truncation and right censoring',e:'1st International Conference on Statistics, Optimization and Machine Learning (ICOSOM 2026)',a:'with Y. M. Tripathi'},
+ {d:'Jun 10–13, 2025',pl:'RWTH Aachen University, Germany',t:'Statistical analysis of partially observed left truncated and right censored competing risks data with applications',e:'16th International Conference on Order in Statistical Data: Order Statistics and Beyond (OSD 2025)',a:'with Y. M. Tripathi'},
+ {d:'Mar 6–8, 2025',pl:'IIT Ropar',t:'Bayesian methods for estimation and optimal design in generalized lifetime distributions with double censoring',e:'International Conference on Statistical Learning (ICSL 2025), Department of Mathematics and Centre for Applied Research in Data Science',a:'with Y. M. Tripathi'},
+ {d:'Feb 10–11, 2025',pl:'Central University of Rajasthan, Ajmer',t:'Statistical analysis of lifetime data using partially observed left truncated and right censored competing risks model with application',e:'Second National Conference on Time Series, Analytics and Recent Advances in Statistical Modeling (NCTAS 2025), with the Rajasthan Statistical Association',a:'with Y. M. Tripathi'},
+ {d:'Feb 28, 2024',pl:'IIT Patna',t:'Inference and optimal plan for generalized inverted exponentiated distributions under double censored data',e:'Research Scholar Day (RSD 2024)',a:'with Y. M. Tripathi'},
+ {d:'Feb 6–8, 2024',pl:'University of Allahabad, Prayagraj',t:'Estimation, prediction and optimal plan for generalized inverted exponentiated distributions under double censored data',e:'International Conference on Recent Advances of Probability and Statistics in Interdisciplinary Research (RAPSIR 2024), with the 43rd Annual Convention of ISPS',a:'with P. Chandra, Y. M. Tripathi and S. J. Wu'}];
+$('talklist').innerHTML=talks.map(k=>`<li><div class="d">${k.d}<span>${k.pl}</span></div><div><p class="t">${k.t}</p><p><b>${k.e}</b></p><p>${k.a}</p></div></li>`).join('');
+
+const Y='Dr. Yogesh Mani Tripathi',LAB='Weekly lab: orientation and evaluation; statistics theory and R',DS='Doubt sessions; weekly assignments';
+const iitp=[
+ ['Probability and Statistics Lab','Jul – Dec 2026','M.Tech.',Y,LAB],
+ ['Probability and Statistics Lab','Jul – Nov 2025','M.Tech.',Y,LAB],
+ ['Research Methodology','Mar – May 2025','M.Tech., Ph.D.','Dr. Sushmitha P., Dr. Balendu Bhooshan Upadhyay',DS],
+ ['Computational Lab (Numerical Analysis and Statistics)','Jan – May 2025','B.Tech.',Y+', Dr. Prashant Kumar Srivastava, Dr. Amit Kumar Verma',LAB],
+ ['Probability and Statistics Lab','Jul – Dec 2024','M.Tech.',Y,LAB],
+ ['Probability Theory and Random Process','Jan – May 2024','B.Tech.',Y+', Dr. Kuldip Singh Patel',DS],
+ ['Real Analysis and Multivariable Calculus (Mathematics-I)','Jul – Dec 2023','B.Tech.','Dr. K. Saloni, Dr. Kuldip Singh Patel',DS],
+ ['Probability, Statistics and Stochastic Processes','Jan – May 2023','B.Tech.',Y+', Dr. Subhabrata Paul',DS],
+ ['Simulation Lab in R Programming','Jul – Dec 2022','M.Tech.',Y,LAB]];
+$('iitp').innerHTML=iitp.map(r=>`<tr><td>${r[0]}</td><td class="p">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('');
+
+const LIVE='Live recap classes, numerical solutions, quiz doubt sessions',G='https://drive.google.com/drive/folders/';
+const nptel=[
+ ['Introduction to Probability Theory and Stochastic Processes','NOC26-MA107','Jul – Oct 2026','Prof. S. Dharmaraja, IIT Delhi',G+'1C_esr1x_k8Sfmz8saLlaAUGYakYemkNE?usp=drive_link'],
+ ['Probability and Statistics','NOC26-MA41','Jan – May 2026','Prof. Somesh Kumar, IIT Kharagpur',G+'17fCeRClm-D3sO6yM2rz_NXtS6tqmXUaU?usp=sharing'],
+ ['Introduction to Probability Theory and Statistics','NOC25-MA33','Jan – May 2025','Prof. S. Dharmaraja, IIT Delhi',G+'1X59hrAzjT8PFf5r7U_dh8Sjouz-o3F4J?usp=sharing'],
+ ['Probability and Statistics','NOC24-MA39','Jan – May 2024','Prof. Somesh Kumar, IIT Kharagpur',G+'1R7vn_CmXaT6zMHT_U48Z5dLaIngoTl8J?usp=drive_link']];
+$('nptel').innerHTML=nptel.map(r=>`<tr><td>${r[0]}<span class="sub">${r[1]}</span></td><td class="p">${r[2]}</td><td>${r[3]}</td><td>${LIVE}</td><td><a href="${r[4]}">Notes</a></td></tr>`).join('');
+
+const row3=a=>a.map(r=>`<tr><td>${r[0]}</td><td class="p">${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+$('nsit').innerHTML=row3([['Mathematics-II (Probability and Statistics)','Jul – Oct 2024','B.Tech. CSE'],['Probability and Statistics','Jul – Oct 2023','B.Tech.'],['Probability Theory and Stochastic Process','Apr – Jun 2023','B.Tech.']]);
+$('mit').innerHTML=row3([['Engineering Mathematics (probability and statistics)','Aug – Oct 2025','B.Tech.']]);
+$('free').innerHTML=row3([['Course Hero','Aug 2019 – Aug 2020','Tutor, Statistics and Algebra'],['Chegg India Pvt. Ltd.','Aug 2018 – Jan 2022','Subject matter expert, Statistics and Advanced Mathematics']]);
+$('schools').innerHTML=row3([['Instructional School for Mathematical Foundation, Phase II','Nov 5–19, 2022','Organising committee, instructor, tutor'],['Instructional School for Mathematical Foundation, Phase I','Oct 8–23, 2022','Organising committee, instructor, tutor']]);
+
+const edu=[
+ {d:'Jan 2022 – present',t:'Ph.D., Mathematics',s:'Indian Institute of Technology Patna<br>Thesis:<br><em>Inference and Optimal Design for Lifetime Data under Censoring, Truncation and Accelerated Life Testing</em><br>Supervisor: Dr. Yogesh Mani Tripathi',g:'Coursework 8.57 / 10'},
+ {d:'Jul 2016 – Jun 2018',t:'M.Sc., Statistics',s:'Banaras Hindu University, Varanasi',g:'7.48 / 10'},
+ {d:'Jul 2013 – Jun 2016',t:'B.Sc., Statistics and Mathematics',s:'Mahatma Gandhi Kashi Vidyapith, Varanasi',g:'65.28%'},
+ {d:'2012',t:'Class XII (10+2)',s:'Central Hindu Boys School, Varanasi (CBSE)',g:'69.4%'},
+ {d:'2010',t:'Class X',s:'Central Hindu Boys School, Varanasi (CBSE)',g:'CGPA 8.8 / 10'}];
+$('edulist').innerHTML=edu.map(e=>`<li><span class="d">${e.d}</span><div><p class="t">${e.t}</p><p>${e.s}</p></div><span class="g">${e.g}</span></li>`).join('');
+
+const li2=a=>a.map(r=>`<li><span>${r[0]}</span><span class="d">${r[1]}</span></li>`).join('');
+$('hon').innerHTML=li2([
+ ['Qualified UGC NET in Statistics (Ph.D. admission)','Jun 2026'],
+ ["Prime Minister's Research Fellowship (PMRF)",'Jan 2023 – present'],
+ ['Junior Research Fellowship, IIT Patna','Jan – Dec 2022'],
+ ['Qualified GATE in Statistics, All India Rank 152','Feb 2019'],
+ ['National Means-cum-Merit Scholarship (NMMSS), Ministry of Education','2008 – 2012'],
+ ['National Talent Search Examination (NTSE), Level I qualified, NCERT','Apr 2008']]);
+$('mem').innerHTML=li2([
+ ['Institute of Mathematical Statistics (IMS)','Member since Dec 2026'],
+ ['International Indian Statistical Association (IISA)','Life member'],
+ ['Indian Society for Probability and Statistics (ISPS)','Life member']]);
+$('cert').innerHTML=li2([
+ ['ANRF-sponsored three-day seminar on Emerging Technologies for Industry and Research: AI and ML Applications, Rajiv Gandhi Institute of Petroleum Technology, Sivasagar, Assam','Dec 11–13, 2026'],
+ ['STTP on Data Science and Statistical Analysis through R and Python, Department of Mathematics, SVNIT Surat (online)','May 2023'],
+ ['Short-term course on Academic Writing using LaTeX, SVNIT Surat','Jul 2022'],
+ ['Summer school course on Data Mining and Big Data Analytics, Association for Computing Activities, Department of CSE, IIT Kanpur','May – Jun 2017'],
+ ['6th Science Conclave (MHRD–DST), sessions with Nobel Laureates, IIIT Allahabad','Dec 2013']]);
+$('extra').innerHTML=li2([
+ ['Silver medal, chess, Post Graduate Sports Fest, IIT Patna','May 2025'],
+ ['Silver medal, chess, Mathematics Premier League, IIT Patna','Feb 2025'],
+ ["Bronze medal, chess, Research Scholars' Day, IIT Patna",'Mar 2024'],
+ ['Participant, national-level online quiz for National Statistics Day, Narayan Institute of Agricultural Sciences, Gopal Narayan Singh University','']]);
+
+const ms=[
+ [2008.3,'2008','NTSE Level I; NMMSS scholar'],
+ [2013.5,'2013','B.Sc. begins, MGKVP Varanasi'],
+ [2016.5,'2016','M.Sc. Statistics, BHU'],
+ [2019.1,'2019','GATE Statistics, AIR 152'],
+ [2022.0,'2022','Ph.D. at IIT Patna (JRF)'],
+ [2023.0,'2023','PMRF fellowship'],
+ [2025.0,'2025','First paper; talk at OSD, Aachen'],
+ [2026.45,'2026','Three papers; UGC NET']];
+$('mlist').innerHTML=ms.map(m=>`<li><b>${m[1]}</b>${m[2]}</li>`).join('');
+
+const s=$('steps');
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const L=10,R=26,T=52,B=40,x0=2007,x1=2027.2,now=2026.95;
+ const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Yv=k=>H-B-k/ms.length*(H-B-T);
+ let d=`M${X(x0)},${Yv(0)}`;
+ ms.forEach((m,i)=>{d+=`H${X(m[0])}V${Yv(i+1)}`});
+ d+=`H${X(now)}`;
+ let o=`<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="var(--mute)" stroke-width="1"/>`;
+ for(let y=2008;y<=2026;y+=2){const x=X(y);o+=`<line x1="${x}" x2="${x}" y1="${H-B}" y2="${H-B+5}" stroke="var(--mute)"/>`;if(W>760||y%4==0)o+=`<text class="ax" x="${x}" y="${H-B+22}" text-anchor="middle">${y}</text>`}
+ o+=`<path d="${d}" fill="none" stroke="var(--slate)" stroke-width="3" stroke-linejoin="miter"/>`;
+ const cx=X(now),cy=Yv(ms.length);
+ o+=`<path d="M${cx-7},${cy}H${cx+7}M${cx},${cy-7}V${cy+7}" stroke="var(--red)" stroke-width="2.5"/>`;
+ ms.forEach((m,i)=>{
+  const x=X(m[0]),y=Yv(i+1),left=x>W*.6;
+  o+=`<circle cx="${x}" cy="${y}" r="5.5" fill="var(--panel)" stroke="var(--red)" stroke-width="2.5"/>`;
+  if(left)o+=`<text class="yr" x="${x-12}" y="${y-26}" text-anchor="end">${m[1]}</text><text x="${x-12}" y="${y-9}" text-anchor="end">${m[2]}</text>`;
+  else o+=`<text class="yr" x="${x+12}" y="${y+21}">${m[1]}</text><text x="${x+12}" y="${y+38}">${m[2]}</text>`;
+ });
+ s.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
 </body>
 </html>
