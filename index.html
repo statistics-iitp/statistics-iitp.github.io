@@ -156,7 +156,7 @@ a{color:var(--slate);text-underline-offset:3px}
 </style>
 <section class="band" id="talks"><div class="wrap">
   <h2>Conference and poster presentations</h2>
-  <ol class="talks" id="talklist"></ol>
+  <ol class="pubs" id="talklist"></ol>
 </div></section>
 
 <style>
@@ -302,16 +302,16 @@ const pubs=[
 $('pubs').innerHTML=pubs.map(p=>`<li><span class="y">${p.y}</span><div><p class="t">${p.t}</p><p class="au">${me(p.a)}</p><p class="j"><em>${p.j}</em>, ${p.v}</p><p class="doi"><a href="https://doi.org/${p.d}">doi.org/${p.d}</a></p></div></li>`).join('');
 
 const talks=[
- {d:'Dec 26–30, 2026',pl:'Banaras Hindu University, Varanasi',t:'Analysis of partially observed dependent competing risks model using Marshall–Olkin bivariate distribution',e:'Annual Conference of the International Indian Statistical Association (IISA 2026)',a:'with Y. M. Tripathi'},
- {d:'Dec 21–23, 2026',pl:'IIT Delhi',t:'Statistical inference for the reliability of one-shot devices under accelerated life testing',e:'International Conference on Operations Research: Theory, Applications and Emerging Technologies (ICORSI 2026) and 59th Annual Convention of the Operational Research Society of India',a:'with Y. M. Tripathi'},
- {d:'Mar 6–7, 2026',pl:'IIT Guwahati',t:'Inference for partially observed dependent competing risks model under left truncation and right censoring',e:'PMRF Annual Symposium',a:'with Y. M. Tripathi, P. Chandra and L. Wang'},
- {d:'Feb 27–28, 2026',pl:'MANIT Bhopal',t:'Analysis of partially observed competing risks model under left truncation and right censoring',e:'1st International Conference on Statistics, Optimization and Machine Learning (ICOSOM 2026)',a:'with Y. M. Tripathi'},
- {d:'Jun 10–13, 2025',pl:'RWTH Aachen University, Germany',t:'Statistical analysis of partially observed left truncated and right censored competing risks data with applications',e:'16th International Conference on Order in Statistical Data: Order Statistics and Beyond (OSD 2025)',a:'with Y. M. Tripathi'},
- {d:'Mar 6–8, 2025',pl:'IIT Ropar',t:'Bayesian methods for estimation and optimal design in generalized lifetime distributions with double censoring',e:'International Conference on Statistical Learning (ICSL 2025), Department of Mathematics and Centre for Applied Research in Data Science',a:'with Y. M. Tripathi'},
- {d:'Feb 10–11, 2025',pl:'Central University of Rajasthan, Ajmer',t:'Statistical analysis of lifetime data using partially observed left truncated and right censored competing risks model with application',e:'Second National Conference on Time Series, Analytics and Recent Advances in Statistical Modeling (NCTAS 2025), with the Rajasthan Statistical Association',a:'with Y. M. Tripathi'},
- {d:'Feb 28, 2024',pl:'IIT Patna',t:'Inference and optimal plan for generalized inverted exponentiated distributions under double censored data',e:'Research Scholar Day (RSD 2024)',a:'with Y. M. Tripathi'},
- {d:'Feb 6–8, 2024',pl:'University of Allahabad, Prayagraj',t:'Estimation, prediction and optimal plan for generalized inverted exponentiated distributions under double censored data',e:'International Conference on Recent Advances of Probability and Statistics in Interdisciplinary Research (RAPSIR 2024), with the 43rd Annual Convention of ISPS',a:'with P. Chandra, Y. M. Tripathi and S. J. Wu'}];
-$('talklist').innerHTML=talks.map(k=>`<li><div class="d">${k.d}<span>${k.pl}</span></div><div><p class="t">${k.t}</p><p><b>${k.e}</b></p><p>${k.a}</p></div></li>`).join('');
+ {y:2026,au:'Gupta, C. K., & Tripathi, Y. M.',t:'Analysis of partially observed dependent competing risks model using Marshall–Olkin bivariate distribution',e:'Annual Conference of the International Indian Statistical Association (IISA 2026)',pl:'Banaras Hindu University, Varanasi, India',d:'December 26–30, 2026'},
+ {y:2026,au:'Gupta, C. K., & Tripathi, Y. M.',t:'Statistical inference for the reliability of one-shot devices under accelerated life testing',e:'International Conference on Operations Research: Theory, Applications and Emerging Technologies (ICORSI 2026) and 59th Annual Convention of the Operational Research Society of India',pl:'IIT Delhi, India',d:'December 21–23, 2026'},
+ {y:2026,au:'Gupta, C. K., Tripathi, Y. M., Chandra, P., & Wang, L.',t:'Inference for partially observed dependent competing risks model under left truncation and right censoring',e:'PMRF Annual Symposium',pl:'IIT Guwahati, India',d:'March 6–7, 2026'},
+ {y:2026,au:'Gupta, C. K., & Tripathi, Y. M.',t:'Analysis of partially observed competing risks model under left truncation and right censoring',e:'1st International Conference on Statistics, Optimization and Machine Learning (ICOSOM 2026)',pl:'MANIT Bhopal, India',d:'February 27–28, 2026'},
+ {y:2025,au:'Gupta, C. K., & Tripathi, Y. M.',t:'Statistical analysis of partially observed left truncated and right censored competing risks data with applications',e:'16th International Conference on Order in Statistical Data: Order Statistics and Beyond (OSD 2025)',pl:'RWTH Aachen University, Aachen, Germany',d:'June 10–13, 2025'},
+ {y:2025,au:'Gupta, C. K., & Tripathi, Y. M.',t:'Bayesian methods for estimation and optimal design in generalized lifetime distributions with double censoring',e:'International Conference on Statistical Learning (ICSL 2025)',pl:'IIT Ropar, India',d:'March 6–8, 2025'},
+ {y:2025,au:'Gupta, C. K., & Tripathi, Y. M.',t:'Statistical analysis of lifetime data using partially observed left truncated and right censored competing risks model with application',e:'Second National Conference on Time Series, Analytics and Recent Advances in Statistical Modeling (NCTAS 2025)',pl:'Central University of Rajasthan, Ajmer, India',d:'February 10–11, 2025'},
+ {y:2024,au:'Gupta, C. K., & Tripathi, Y. M.',t:'Inference and optimal plan for generalized inverted exponentiated distributions under double censored data',e:"Research Scholars' Day (RSD 2024)",pl:'IIT Patna, India',d:'February 28, 2024'},
+ {y:2024,au:'Gupta, C. K., Chandra, P., Tripathi, Y. M., & Wu, S. J.',t:'Estimation, prediction and optimal plan for generalized inverted exponentiated distributions under double censored data',e:'International Conference on Recent Advances of Probability and Statistics in Interdisciplinary Research (RAPSIR 2024), with the 43rd Annual Convention of the Indian Society for Probability and Statistics',pl:'University of Allahabad, Prayagraj, India',d:'February 6–8, 2024'}];
+$('talklist').innerHTML=talks.map(k=>`<li><span class="y">${k.y}</span><div><p class="t">${k.t}</p><p class="au">${me(k.au)}</p><p class="j"><em>${k.e}</em>, ${k.pl}, ${k.d}.</p></div></li>`).join('');
 
 const Y='Dr. Yogesh Mani Tripathi',LAB='Weekly lab: orientation and evaluation; statistics theory and R',DS='Doubt sessions; weekly assignments';
 const iitp=[
